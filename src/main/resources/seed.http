@@ -1,0 +1,111 @@
+### Add patient - Kamil Kowalski
+POST http://localhost:8080/patients
+Content-Type: application/json
+
+{
+  "pesel": "12345678901",
+  "firstName": "Kamil",
+  "lastName": "Kowalski"
+}
+
+### Add patient - Anna Nowak
+POST http://localhost:8080/patients
+Content-Type: application/json
+
+{
+  "pesel": "98765432109",
+  "firstName": "Anna",
+  "lastName": "Nowak"
+}
+
+### Get all patients
+GET http://localhost:8080/patients
+
+### Get patient by PESEL
+GET http://localhost:8080/patients/12345678901
+
+### Add prescription for Jan Kowalski
+POST http://localhost:8080/patients/12345678901/prescriptions
+Content-Type: application/json
+
+{
+  "medicineName": "APAP",
+  "dose": "500 mg"
+}
+
+### Add second prescription for Jan Kowalski
+POST http://localhost:8080/patients/12345678901/prescriptions
+Content-Type: application/json
+
+{
+  "medicineName": "Ibuprofen",
+  "dose": "200 mg"
+}
+
+### Add prescription for Anna Nowak
+POST http://localhost:8080/patients/98765432109/prescriptions
+Content-Type: application/json
+
+{
+  "medicineName": "Apap",
+  "dose": "500 mg"
+}
+
+### Get prescriptions for Kamil Kowalski
+GET http://localhost:8080/patients/12345678901/prescriptions
+
+### Get prescriptions for Anna Nowak
+GET http://localhost:8080/patients/98765432109/prescriptions
+
+### Delete prescription by ID
+### Replace UUID below
+DELETE http://localhost:8080/patients/12345678901/prescriptions/PLACE_FOR_ID
+
+### Delete patient by PESEL
+DELETE http://localhost:8080/patients/12345678901
+
+
+### <--- TEST --->
+### Test validation - invalid PESEL
+POST http://localhost:8080/patients
+Content-Type: application/json
+
+{
+  "pesel": "123",
+  "firstName": "Jan",
+  "lastName": "Kowalski"
+}
+
+### Test duplicate PESEL
+POST http://localhost:8080/patients
+Content-Type: application/json
+
+{
+  "pesel": "98765432109",
+  "firstName": "Test",
+  "lastName": "User"
+}
+
+### Test delete patient while patient does not exist
+DELETE http://localhost:8080/patients/10101010101
+
+### Test find patient by pesel while patient does not exist
+GET http://localhost:8080/patients/20202020202
+
+### Test patient not found while adding prescription
+POST http://localhost:8080/patients/11111111111/prescriptions
+Content-Type: application/json
+
+{
+  "medicineName": "Magnes",
+  "dose": "50 mg"
+}
+
+### Test delete perscription while patient does not exist
+DELETE http://localhost:8080/patients/29384757382/prescriptions/PLACE_FOR_ID
+
+### Test delete perscription while perscription does not exist
+DELETE http://localhost:8080/patients/98765432109/prescriptions/PLACE_FOR_ID
+
+### Test find perscription by pesel while patient does not exist
+GET http://localhost:8080/patients/38493746821
